@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT
+#
+# Shared feature/config set for the NVIDIA Jetson AGX Thor (Tegra264) BSP,
+# included by both the standard and preempt-rt entry points.
+#
+# Composition follows the OE4T tegra-kernel-cache bsp/tegra264 BSP: the
+# genericarm64 reference BSP provides the arm64 base (NVMe, UFS, OP-TEE,
+# Wi-Fi, Bluetooth, MTD, SRAM, PCI, MMC, power/arm ...), and only the gaps
+# are added on top.
+
+branch genericarm64
+include bsp/genericarm64/genericarm64.scc
+include features/profiling/profiling.scc
+
+# Tegra common board features, inlined from the OE4T tegra-kernel-cache
+# features/tegra/tegra-board-features.scc
+include features/media/media.scc
+include features/media/media-platform.scc
+include features/usb/serial.scc
+include features/usb/usb-raw-gadget.scc
+
+# Not provided by genericarm64, but required on this platform:
+#   pwm      - pwm-fan is in KERNEL_MODULE_AUTOLOAD for tegra264
+#   spidev   - userspace SPI access, used by the Tegra SPI stack
+#   gadgets  - the T264 xudc device-mode controller
+include features/pwm/pwm.scc
+include features/spi/spidev.scc
+include features/usb/usb-gadgets.scc
+
+kconf hardware nvidia-thor.cfg

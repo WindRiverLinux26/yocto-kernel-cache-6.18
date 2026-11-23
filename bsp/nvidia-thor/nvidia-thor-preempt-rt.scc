@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+#
+# BSP entry point for the NVIDIA Jetson AGX Thor (Tegra264) platform,
+# preempt-rt kernel type.
+# Discovered when KMACHINE=nvidia-thor and KTYPE=preempt-rt.
+#
+define KMACHINE nvidia-thor
+define KTYPE preempt-rt
+define KARCH arm64
+
+include ktypes/preempt-rt
+
+include nvidia-thor.scc
+
+include features/latencytop/latencytop.scc
+
+# Pick up any preempt-rt config differences from the generic arm64 BSP
+kconf hardware bsp/genericarm64/genericarm64-preempt-rt.cfg
+
+kconf hardware nvidia-thor-rt.cfg

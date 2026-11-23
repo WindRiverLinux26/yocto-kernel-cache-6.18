@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+#
+# BSP entry point for the NVIDIA Jetson AGX Thor (Tegra264) platform.
+# Discovered when KMACHINE=nvidia-thor and KTYPE=standard.
+#
+define KMACHINE nvidia-thor
+define KTYPE standard
+define KARCH arm64
+
+include ktypes/standard
+
+include nvidia-thor.scc
